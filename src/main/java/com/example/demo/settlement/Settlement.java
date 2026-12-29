@@ -10,8 +10,6 @@ import java.time.YearMonth;
 @Entity
 public class Settlement {
 
-    private static final long MIN_PAYOUT = 50_000;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,13 +24,13 @@ public class Settlement {
     protected Settlement() {
     }
 
-    public Settlement(Long creatorId, YearMonth month, long carriedIn, long netAmount) {
+    public Settlement(Long creatorId, YearMonth month, long carriedIn, long netAmount, long minPayout) {
         long total = carriedIn + netAmount;
         this.creatorId = creatorId;
         this.settlementMonth = month.atDay(1);
         this.carriedIn = carriedIn;
         this.netAmount = netAmount;
-        this.payoutAmount = total >= MIN_PAYOUT ? total : 0;
+        this.payoutAmount = total >= minPayout ? total : 0;
         this.carriedOut = total - this.payoutAmount;
     }
 

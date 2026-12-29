@@ -28,4 +28,14 @@ public class SettlementController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
     }
+
+    @PostMapping("/settlements/final")
+    public ResponseEntity<String> settleFinal() {
+        try {
+            settlementService.settleFinal();
+            return ResponseEntity.ok("최종 정산 완료");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
+    }
 }

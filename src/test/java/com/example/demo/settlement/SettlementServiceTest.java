@@ -40,7 +40,7 @@ class SettlementServiceTest {
 
         service.settle(NOVEMBER);
 
-        assertSaved(30_000, 27_000, 57_000, 0);
+        assertSaved(NOVEMBER, 30_000, 27_000, 57_000, 0);
     }
 
     @Test
@@ -51,7 +51,7 @@ class SettlementServiceTest {
 
         service.settle(NOVEMBER);
 
-        assertSaved(30_000, 19_999, 0, 49_999);
+        assertSaved(NOVEMBER, 30_000, 19_999, 0, 49_999);
     }
 
     @Test
@@ -62,7 +62,7 @@ class SettlementServiceTest {
 
         service.settle(NOVEMBER);
 
-        assertSaved(12_000, 0, 0, 12_000);
+        assertSaved(NOVEMBER, 12_000, 0, 0, 12_000);
     }
 
     @Test
@@ -95,6 +95,29 @@ class SettlementServiceTest {
         verify(settlementRepository, never()).save(any());
     }
 
+    @Test
+    void 최종_정산은_최소_지급액보다_적어도_전액_지급한다() {
+        YearMonth thisMonth = YearMonth.now(ZoneId.of("Asia/Seoul"));
+        LocalDateTime start = thisMonth.atDay(1).atStartOfDay();
+        LocalDateTime end = thisMonth.plusMonths(1).atDay(1).atStartOfDay();
+        when(ledgerEntryRepository.findCreatorIdsRecordedBefore(any())).thenReturn(List.of(CREATOR));
+        정산_기록(thisMonth.minusMonths(1), 12_000);
+        when(ledgerEntryRepository.sumNetAmount(CREATOR, start, end)).thenReturn(3_000L);
+
+        service.settleFinal();
+
+        assertSaved(thisMonth, 12_000, 3_000, 15_000, 0);
+    }
+
+    @Test
+    void 최종_정산도_이전_달_정산이_빠졌으면_아무것도_저장하지_않고_멈춘다() {
+        when(ledgerEntryRepository.findCreatorIdsRecordedBefore(any())).thenReturn(List.of(CREATOR));
+
+        assertThatThrownBy(() -> service.settleFinal())
+                .isInstanceOf(IllegalStateException.class);
+        verify(settlementRepository, never()).save(any());
+    }
+
     private void 시월부터_활동한_크리에이터() {
         when(ledgerEntryRepository.findCreatorIdsRecordedBefore(NOVEMBER_START)).thenReturn(List.of(CREATOR));
         when(ledgerEntryRepository.findCreatorIdsRecordedBefore(NOVEMBER_END)).thenReturn(List.of(CREATOR));
@@ -102,18 +125,18 @@ class SettlementServiceTest {
 
     private void 정산_기록(YearMonth month, long carriedOut) {
         when(settlementRepository.findByCreatorIdAndSettlementMonth(CREATOR, month.atDay(1)))
-                .thenReturn(Optional.of(new Settlement(CREATOR, month, 0, carriedOut)));
+                .thenReturn(Optional.of(new Settlement(CREATOR, month, 0, carriedOut, 50_000)));
     }
 
     private void 십일월_순수익(long netAmount) {
         when(ledgerEntryRepository.sumNetAmount(CREATOR, NOVEMBER_START, NOVEMBER_END)).thenReturn(netAmount);
     }
 
-    private void assertSaved(long carriedIn, long netAmount, long payoutAmount, long carriedOut) {
+    private void assertSaved(YearMonth month, long carriedIn, long netAmount, long payoutAmount, long carriedOut) {
         ArgumentCaptor<Settlement> saved = ArgumentCaptor.forClass(Settlement.class);
         verify(settlementRepository).save(saved.capture());
         assertThat(saved.getValue())
                 .extracting("creatorId", "settlementMonth", "carriedIn", "netAmount", "payoutAmount", "carriedOut")
-                .containsExactly(CREATOR, NOVEMBER.atDay(1), carriedIn, netAmount, payoutAmount, carriedOut);
+                .containsExactly(CREATOR, month.atDay(1), carriedIn, netAmount, payoutAmount, carriedOut);
     }
 }

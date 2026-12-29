@@ -12,6 +12,7 @@ import com.example.demo.donation.LedgerEntryRepository;
 @Service
 public class SettlementService {
 
+    private static final long MIN_PAYOUT = 50_000;
     private static final ZoneId KOREA = ZoneId.of("Asia/Seoul");
 
     private final LedgerEntryRepository ledgerEntryRepository;
@@ -27,6 +28,14 @@ public class SettlementService {
         if (!month.isBefore(YearMonth.now(KOREA))) {
             throw new IllegalArgumentException("아직 끝나지 않은 달: " + month);
         }
+        settleAll(month, MIN_PAYOUT);
+    }
+
+    public void settleFinal() {
+        settleAll(YearMonth.now(KOREA), 0);
+    }
+
+    private void settleAll(YearMonth month, long minPayout) {
         LocalDateTime start = month.atDay(1).atStartOfDay();
         LocalDateTime end = month.plusMonths(1).atDay(1).atStartOfDay();
       
@@ -43,7 +52,7 @@ public class SettlementService {
             long carriedIn = find(creatorId, month.minusMonths(1))
                     .map(Settlement::getCarriedOut).orElse(0L);
             long netAmount = ledgerEntryRepository.sumNetAmount(creatorId, start, end);
-            settlementRepository.save(new Settlement(creatorId, month, carriedIn, netAmount));
+            settlementRepository.save(new Settlement(creatorId, month, carriedIn, netAmount, minPayout));
         }
     }
 
