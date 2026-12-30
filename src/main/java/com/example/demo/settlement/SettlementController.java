@@ -1,9 +1,11 @@
 package com.example.demo.settlement;
 
 import java.time.YearMonth;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,9 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class SettlementController {
 
     private final SettlementService settlementService;
+    private final SettlementVerificationService verificationService;
 
-    public SettlementController(SettlementService settlementService) {
+    public SettlementController(SettlementService settlementService,
+                                SettlementVerificationService verificationService) {
         this.settlementService = settlementService;
+        this.verificationService = verificationService;
     }
 
     @PostMapping("/settlements")
@@ -37,5 +42,10 @@ public class SettlementController {
         } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
+    }
+
+    @GetMapping("/settlements/verification")
+    public List<String> verify(@RequestParam YearMonth month) {
+        return verificationService.verify(month);
     }
 }

@@ -37,4 +37,16 @@ public class Settlement {
     public long getCarriedOut() {
         return carriedOut;
     }
+
+    public long getCarriedIn() {
+        return carriedIn;
+    }
+
+    public long getNetAmount() {
+        return netAmount;
+    }
+
+    public boolean isBalanced() {
+        return carriedIn + netAmount == payoutAmount + carriedOut;
+    }
 }
