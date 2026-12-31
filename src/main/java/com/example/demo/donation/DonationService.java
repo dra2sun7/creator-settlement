@@ -21,6 +21,9 @@ public class DonationService {
     }
 
     public boolean recordDonation(DonationRequest request) {
+        if (request.amount() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "후원 금액은 1원 이상이어야 함");
+        }
         long fee = calculateFee(request.amount());
         LedgerEntry entry = new LedgerEntry(
                 request.eventId(), request.creatorId(), request.amount(),
