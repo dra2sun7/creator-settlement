@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <title id="t">정산 여부에 따른 느린 1%의 후원 응답 시간</title>
+  <desc id="d">후원만 보낼 때는 세 번 모두 50ms 안이었다. 정산 중에는 비슷하게 빠를 때도 있었지만 초당 50건에서 최대 160ms, 초당 200건에서 최대 223ms까지 길어졌다.</desc>
+  <rect width="640" height="400" rx="8" fill="#ffffff"/>
+  <text x="24" y="36" font-size="18" font-weight="600" fill="#191919">정산 중에는 느린 1%의 응답이 길어질 때가 있다</text>
+  <text x="24" y="60" font-size="13" fill="#666666">느린 1%의 후원 응답 시간(ms). 점 하나가 측정 한 번.</text>
+  <line x1="184" y1="84" x2="184" y2="316" stroke="#c4c4c4" stroke-width="1"/>
+  <text x="184" y="336" font-size="12" text-anchor="middle" fill="#666666">0</text>
+  <line x1="266" y1="84" x2="266" y2="316" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="266" y="336" font-size="12" text-anchor="middle" fill="#666666">50</text>
+  <line x1="348" y1="84" x2="348" y2="316" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="348" y="336" font-size="12" text-anchor="middle" fill="#666666">100</text>
+  <line x1="430" y1="84" x2="430" y2="316" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="430" y="336" font-size="12" text-anchor="middle" fill="#666666">150</text>
+  <line x1="512" y1="84" x2="512" y2="316" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="512" y="336" font-size="12" text-anchor="middle" fill="#666666">200</text>
+  <line x1="594" y1="84" x2="594" y2="316" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="594" y="336" font-size="12" text-anchor="middle" fill="#666666">250</text>
+  <text x="24" y="137" font-size="13" font-weight="600" fill="#191919">초당 50건</text>
+  <text x="168" y="117" font-size="13" text-anchor="end" fill="#191919">후원만</text>
+  <circle cx="209.1" cy="112" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="223.7" cy="112" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="261.4" cy="112" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <text x="168" y="157" font-size="13" text-anchor="end" fill="#191919">정산 중</text>
+  <circle cx="208.6" cy="152" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="364.2" cy="152" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="446.6" cy="152" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <text x="458.6" y="157" font-size="13" font-weight="600" fill="#191919" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">160ms</text>
+  <text x="24" y="269" font-size="13" font-weight="600" fill="#191919">초당 200건</text>
+  <text x="168" y="249" font-size="13" text-anchor="end" fill="#191919">후원만</text>
+  <circle cx="210.7" cy="244" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="246.3" cy="244" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="258.5" cy="244" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <text x="168" y="289" font-size="13" text-anchor="end" fill="#191919">정산 중</text>
+  <circle cx="206.8" cy="284" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="255.8" cy="284" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="549.1" cy="284" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <text x="561.1" y="289" font-size="13" font-weight="600" fill="#191919" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">223ms</text>
+  <text x="24" y="378" font-size="12" fill="#666666">3만 명을 정산하는 동안 보낸 후원 81,650건은 모두 성공.</text>
+</svg>
